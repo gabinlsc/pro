@@ -30,7 +30,7 @@ export function bienvenue({ store, statut, ouvrir }) {
     const f = await choisirFichier('.json,application/json'); if (!f) return;
     try { const etat = await lireSauvegarde(f.texte, () => demanderMdp()); if (!etat) return; await store.creer(etat); toast('Sauvegarde importée.'); ouvrir(); } catch (e) { toast(e.message, 'erreur'); }
   };
-  const btnCreer = h('button', { class: 'btn grand', type: 'button', disabled: statut === 'indisponible', onclick: (e) => creer(e.currentTarget) }, icone('sparkles'), h('span', {}, 'Créer mon espace'));
+  const btnCreer = h('button', { class: 'btn grand', type: 'button', disabled: statut === 'indisponible', onclick: (e) => creer(e.currentTarget) }, h('span', {}, 'Créer mon espace'));
   return h('main', { class: 'bienvenue' },
     h('div', { class: 'bienvenue-in' },
       h('p', { class: 'marque-grande' }, h('img', { src: '/assets/favicon.svg', alt: '', width: 48, height: 48 }), h('span', {}, 'GLSC ', h('small', {}, 'Pro'))),

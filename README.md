@@ -2,7 +2,7 @@
 
 Deux choses dans ce dépôt : le **portail** (page d'entrée) et **GLSC Pro**, un espace de travail pour indépendants (`/espace/`).
 
-Point d'entrée de l'espace pro : une page avec trois portes, **Admin** ([admin.glsc.fr](https://admin.glsc.fr)), **Studio** ([studio.glsc.fr](https://studio.glsc.fr)) et **Compta** ([compta.glsc.fr](https://compta.glsc.fr)), plus des raccourcis clavier (G, A, S, C).
+Le palier : une page avec une porte par espace, dont **Mon espace de travail** (`/espace/`), **Admin pro** ([gst.glsc.fr](https://gst.glsc.fr)), **Admin** ([admin.glsc.fr](https://admin.glsc.fr)), **Studio** ([studio.glsc.fr](https://studio.glsc.fr)) et **Compta** ([compta.glsc.fr](https://compta.glsc.fr)), plus des raccourcis clavier (E, G, A, S, C, écrits sur les portes).
 
 Le portail n'a pas de connexion à lui : chaque espace garde la sienne (l'admin demande son identifiant et son code à usage unique). Il ne contient aucun secret, aucune donnée, aucun cookie, aucun appel à un service tiers, et la page n'est pas indexée par les moteurs de recherche.
 
@@ -22,7 +22,7 @@ Organisation du code (`public/espace/js/`) : `donnees.js` (modèle et nettoyage 
 
 ## Contenu
 
-- `public/` : le site, écrit à la main (HTML, CSS, un script de raccourcis). Style du kit de marque StudioGLSC (bleu #2447D6, Inter et Inter Display, monogramme inchangé, mode sombre) ; polices auto-hébergées (SIL OFL).
+- `public/` : le site, écrit à la main (HTML, CSS, un script de raccourcis). Style de glsc.fr (Onest, ciel #DCE5EF, encre #16213F, brique #C4553B, logo GLSC.fr) ; le logo StudioGLSC n'apparaît que sur la porte du studio. L'espace de travail passe en version nuit quand l'appareil est en sombre. Inter reste la police des factures (aperçu et PDF). Polices auto-hébergées (SIL OFL).
 - `deploy.sh` : installe nginx et le certificat HTTPS, sauvegarde l'existant, remplace le site de façon atomique, vérifie que les pages répondent et remet l'ancienne version sinon.
 - `deploy/pro-security.conf` : en-têtes de sécurité (CSP stricte sans code en ligne, HSTS, `noindex`) et cache.
 - `tests/portail.mjs` : contrôle des liens, de l'absence de code en ligne, des raccourcis et de l'affichage mobile.

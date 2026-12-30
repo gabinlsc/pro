@@ -1,54 +1,38 @@
-/* Kit de marque StudioGLSC (page « marque » de studio.glsc.fr) : bleu #2447D6 (60 %), blanc et fonds (30 %), encre (10 %), Inter et Inter Display 700, monogramme inchangé. */
-@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/inter-400.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/inter-500.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/inter-600.woff2") format("woff2"); }
-@font-face { font-family: "Inter Display"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/inter-display-700.woff2") format("woff2"); }
-:root { color-scheme: light; --bg:#f6f7f9; --surface:#fff; --soft:#e9eefe; --ink:#0b1220; --muted:#566074; --line:#e1e5ed; --line-strong:#cfd5e1; --accent:#2447d6; --accent-strong:#1b37b0; --link:#2447d6; --shadow:0 10px 30px -12px rgba(11,18,32,.18), 0 2px 6px rgba(11,18,32,.05); --font:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --display:"Inter Display", "Inter", system-ui, sans-serif; }
-/* Thème sombre : le bleu de la marque reste #2447D6 pour les fonds ; les textes bleus passent au bleu pâle de la palette. */
-@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg:#0a0f1c; --surface:#111829; --soft:#16213f; --ink:#edf0f7; --muted:#9aa6bd; --line:#202a42; --line-strong:#2c3857; --link:#9db3ff; --shadow:0 14px 34px -14px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.3); } }
+/* pro.glsc.fr : le palier. Mêmes couleurs et même police que glsc.fr ; le logo StudioGLSC n'apparaît que sur la porte du studio. */
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/assets/fonts/onest-latin-variable.woff2") format("woff2"); }
+:root { --ciel: #DCE5EF; --encre: #16213F; --doux: #47536E; --brique: #C4553B; --bleu: #2447D6; --h: clamp(270px, 25vw, 400px); }
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; }
-body { min-height: 100vh; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--font); -webkit-font-smoothing: antialiased; }
-ul { list-style: none; padding: 0; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
-.skip { position: absolute; left: 16px; top: -64px; background: var(--accent); color: #fff; padding: 10px 16px; border-radius: 10px; z-index: 10; }
-.skip:focus { top: 12px; }
-.wrap { width: min(1080px, calc(100% - 32px)); margin-inline: auto; }
-.hero { background: var(--accent); color: #fff; padding-bottom: 120px; }
-.hero .eyebrow { margin-top: 56px; }
-.nav { background: var(--surface); border-bottom: 1px solid var(--line); }
-.top { display: flex; align-items: center; gap: 12px; min-height: 64px; font: 700 1.15rem var(--display); color: var(--ink); }
-.top img { width: 40px; height: 40px; } /* monogramme du kit : 24 px minimum, jamais déformé ni recoloré */
-.top small { font: 500 .85rem var(--font); color: var(--muted); }
-.eyebrow { display: inline-block; margin-top: 48px; font: 600 .85rem var(--font); letter-spacing: .08em; text-transform: uppercase; color: #dbe4ff; }
-h1 { margin-top: 10px; font: 700 clamp(2.4rem, 6vw, 4rem)/1.05 var(--display); letter-spacing: -.03em; }
-.lead { margin-top: 16px; max-width: 36rem; font-size: 1.2rem; color: #e9eefe; }
-main { margin-top: -72px; position: relative; }
-.tiles { display: grid; gap: 20px; grid-template-columns: repeat(2, 1fr); }
-.tiles li { display: flex; }
-.tile { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 280px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); text-decoration: none; transition: transform .18s, border-color .18s, box-shadow .18s; }
-.tile:hover { transform: translateY(-4px); border-color: var(--accent); }
-.tile:active { transform: translateY(-1px); }
-.ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--accent); }
-.ic svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.tile h2 { margin-top: auto; padding-top: 28px; font: 700 1.7rem/1.1 var(--display); letter-spacing: -.02em; }
-.tile p { margin-top: 8px; color: var(--muted); }
-.go { margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--link); }
-.go svg { transition: transform .18s; }
-.tile:hover .go svg { transform: translate(3px, -3px); }
-kbd { margin-left: auto; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: 6px; font: 600 .8rem var(--font); color: var(--muted); }
-.badge { position: absolute; top: 24px; right: 24px; padding: 3px 12px; border-radius: 999px; background: var(--soft); color: var(--link); font: 600 .78rem var(--font); letter-spacing: .04em; text-transform: uppercase; }
-.more { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
-.more a { padding: 10px 18px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); text-decoration: none; font-weight: 500; transition: background .15s; }
-.more a:hover { background: var(--soft); color: var(--link); }
-.foot { margin-block: 36px 56px; color: var(--muted); font-size: .95rem; }
-.foot b { color: var(--ink); }
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-.rise { animation: rise .5s cubic-bezier(.2, .8, .2, 1) both; }
-.d1 { animation-delay: .06s; } .d2 { animation-delay: .12s; } .d3 { animation-delay: .18s; } .d4 { animation-delay: .24s; }
-@media (max-width: 860px) { .tiles { grid-template-columns: 1fr; } .tile { min-height: 200px; } .hero { padding-bottom: 96px; } }
-@media (prefers-reduced-motion: reduce) { .rise { animation: none; } .tile, .go svg, .more a { transition: none; } }
-.espace { display: flex; align-items: center; gap: 22px; margin-bottom: 20px; padding: 26px 28px; border-radius: 24px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); text-decoration: none; color: var(--ink); transition: transform .18s, border-color .18s; }
-.espace:hover { transform: translateY(-3px); border-color: var(--accent); } .espace-texte { display: grid; flex: 1; } .espace-texte strong { font: 700 1.5rem/1.2 var(--display); letter-spacing: -.02em; } .espace-texte span { color: var(--muted); }
-.espace .go { margin: 0; } @media (max-width: 700px) { .espace { flex-direction: column; align-items: flex-start; } }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--ciel); color: var(--encre); font: 400 1.06rem/1.5 "Onest", system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: inherit; text-underline-offset: .2em; } a:hover { color: var(--bleu); }
+svg { display: block; }
+:focus-visible { outline: 3px solid var(--bleu); outline-offset: 4px; }
+.skip { position: absolute; left: 16px; top: -80px; padding: 12px 18px; background: var(--encre); color: #FFF; z-index: 9; } .skip:focus { top: 12px; color: #FFF; }
+.haut, .pied { width: min(1320px, 100% - 40px); margin-inline: auto; }
+.haut { padding: 22px 0 clamp(26px, 4vw, 48px); }
+.marque { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 700; text-decoration: none; }
+h1 { margin-top: clamp(20px, 3vw, 38px); font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.haut p { margin-top: 14px; max-width: 64ch; font-size: 1.2rem; color: var(--doux); }
+
+/* le mur du couloir, la plinthe et le carrelage passent derrière les cinq portes */
+#portail { flex: 1; background: linear-gradient(#C7D4E4 calc(var(--h) + 32px), #B4452C 0 calc(var(--h) + 40px), #8E3A27 0 calc(var(--h) + 76px), transparent 0); }
+.palier { list-style: none; width: min(1320px, 100% - 40px); margin: 0 auto; padding: 42px 0 56px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 2.2vw, 34px); }
+.porte { display: block; height: 100%; text-decoration: none; }
+.dessin { height: var(--h); width: 100%; }
+.lettre { font: 800 23px "Onest", sans-serif; fill: var(--encre); }
+.texte { display: grid; gap: 6px; justify-items: start; margin-top: 54px; }
+.texte strong { font-size: clamp(1.15rem, 1.7vw, 1.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+.texte span { color: var(--doux); font-size: 1rem; }
+.texte b { font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.porte:hover .texte strong, .porte:hover b { color: var(--bleu); }
+@media (prefers-reduced-motion: no-preference) { .dessin { transition: transform .25s ease; transform-origin: 50% 100%; } .porte:hover .dessin { transform: scale(1.03); } }
+@media (max-width: 899px) {
+  #portail { background: #C7D4E4; }
+  .palier { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 20px 0 34px; }
+  .porte { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: end; gap: 20px; background: #FFF; padding: 14px 18px 0 14px; border-bottom: 10px solid #8E3A27; }
+  .dessin { height: 156px; background: #EDF2F7; } .texte { margin: 0 0 14px; align-self: center; } .clavier { display: none; }
+}
+
+.mur { flex: 1; display: grid; align-items: end; justify-items: center; min-height: 340px; background: linear-gradient(#C7D4E4 calc(100% - 60px), #B4452C 0 calc(100% - 52px), #8E3A27 0); }
+.mur svg { width: min(420px, 90%); margin-bottom: 34px; }
+.pied { padding: 14px 0 26px; } .pied nav { display: flex; flex-wrap: wrap; gap: 0 28px; } .pied a { padding: 11px 0; }
