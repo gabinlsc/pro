@@ -37,7 +37,7 @@ export async function construirePdf({ doc, a, xml, lib, polices, icc, maintenant
   const pdf = await PDFDocument.create({ updateMetadata: false });
   pdf.registerFontkit(fontkit);
   const F = { n: await pdf.embedFont(polices.regulier, { subset: true }), s: await pdf.embedFont(polices.semi, { subset: true }), b: await pdf.embedFont(polices.gras, { subset: true }) };
-  const encre = rgb(0.043, 0.071, 0.125), gris = rgb(0.34, 0.38, 0.45), bleu = rgb(0.106, 0.216, 0.69), blanc = rgb(1, 1, 1), fond = rgb(0.965, 0.969, 0.976), fondBleu = rgb(0.914, 0.933, 0.996), trait = rgb(0.88, 0.9, 0.93);
+  const encre = rgb(0.043, 0.071, 0.125), gris = rgb(0.34, 0.38, 0.45), bleu = rgb(0.086, 0.129, 0.247), blanc = rgb(1, 1, 1), fond = rgb(0.965, 0.969, 0.976), fondBleu = rgb(0.902, 0.929, 0.961), trait = rgb(0.88, 0.9, 0.93);
   const e = doc.emetteur, c = doc.client, avoir = doc.type === 'avoir', devis = false;
   let page = pdf.addPage(A4), y = A4[1] - M;
   const L = (t, police, taille, largeur) => {
